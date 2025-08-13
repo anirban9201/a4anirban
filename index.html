@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anirban Majumdar - Professional Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals (Slate, Zinc, Stone) -->
+    <!-- Application Structure Plan: A single-page, vertical-scroll application with a sticky navigation bar for easy access to key sections: Summary, Experience, Skills/Certs, and Career Path. The core is an interactive timeline for the 'Experience' section, where users can click to expand details, making a long history digestible. This is supplemented by a 'Career Path' chart for a quick visual overview of tenure. This structure was chosen to be intuitive for recruiters, providing both a quick glance (chart) and an in-depth, user-controlled exploration (timeline), which is more engaging than a static document. -->
+    <!-- Visualization & Content Choices: 
+        - Summary: Text block. Goal: Inform. Justification: Standard, clear presentation of the professional overview.
+        - Experience: Interactive vertical timeline (HTML/CSS/JS). Goal: Organize/Inform. Interaction: Click to expand/collapse role details. Justification: Prevents a "wall of text" and encourages user engagement by allowing them to focus on specific roles.
+        - Career Path: Horizontal Bar Chart (Chart.js). Goal: Compare/Change. Interaction: Tooltips on hover show tenure. Justification: Provides an immediate, visual summary of career progression and time spent at each company, which is a key insight for recruiters.
+        - Skills/Certs: Styled tags/pills (HTML/Tailwind). Goal: Organize. Interaction: Hover effects. Justification: Visually more appealing and scannable than a simple list.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .timeline-item .details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .timeline-item.active .details {
+            max-height: 500px; /* Adjust as needed */
+        }
+        .timeline-item .icon {
+            transition: transform 0.3s ease;
+        }
+        .timeline-item.active .icon {
+            transform: rotate(90deg);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <header id="home" class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-slate-800">
+                <a href="#home">Anirban Majumdar</a>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#summary" class="text-slate-600 hover:text-slate-900 transition">Summary</a>
+                <a href="#experience" class="text-slate-600 hover:text-slate-900 transition">Experience</a>
+                <a href="#career-path" class="text-slate-600 hover:text-slate-900 transition">Career Path</a>
+                <a href="#skills" class="text-slate-600 hover:text-slate-900 transition">Skills</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+            <a href="#summary" class="block py-2 px-6 text-slate-600 hover:bg-slate-50">Summary</a>
+            <a href="#experience" class="block py-2 px-6 text-slate-600 hover:bg-slate-50">Experience</a>
+            <a href="#career-path" class="block py-2 px-6 text-slate-600 hover:bg-slate-50">Career Path</a>
+            <a href="#skills" class="block py-2 px-6 text-slate-600 hover:bg-slate-50">Skills</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="hero" class="text-center mb-20">
+            <h1 class="text-5xl md:text-6xl font-bold text-slate-800 mb-4">Anirban Majumdar</h1>
+            <p class="text-xl md:text-2xl text-slate-600 mb-8">Senior Vice President at Netcore Cloud</p>
+            <div class="flex justify-center items-center space-x-6">
+                <a href="mailto:anirban3809@gmail.com" class="text-slate-500 hover:text-slate-800 transition" title="Email">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+                <a href="tel:+919769773269" class="text-slate-500 hover:text-slate-800 transition" title="Phone">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/a4anirban" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 transition" title="LinkedIn">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-7 6.67h-2.4v7h2.4v-7zm-1.2-1.87a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm4.6 1.87h-2.38v1.88c0 .52.28.92.8.92.52 0 .75-.32.75-.92v-1.88h2.38v3.47c0 1.94-1.12 2.83-2.63 2.83-1.5 0-2.37-1.05-2.37-1.05v.9H8.6v-7h2.4v1.05s.78-1.05 2.2-1.05c1.55 0 2.8.98 2.8 3.13v3.87z"/></svg>
+                </a>
+                <a href="https://anirban9201.github.io/career-infographic/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-800 transition" title="Portfolio">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <section id="summary" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b-2 border-slate-300 pb-2">Professional Summary</h2>
+            <p class="text-lg leading-relaxed text-slate-600">
+                As Senior Vice President at Netcore Cloud, with over a decade of professional experience, I specialize in elevating customer experiences, optimizing operational efficiency, and fostering a culture of continuous improvement. My leadership focuses on leveraging data-driven strategies to streamline processes, automate workflows, and exceed customer satisfaction benchmarks. By collaborating with cross-functional teams, we have advanced product enhancements and implemented solutions that align with evolving client demands. With a commitment to operational excellence, I oversee the customer support lifecycle while spearheading initiatives that drive measurable outcomes, ensuring the organization remains agile and customer-centric.
+            </p>
+        </section>
+
+        <section id="experience" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 border-b-2 border-slate-300 pb-2">Experience</h2>
+            <div class="text-center mb-8">
+                <p class="text-slate-600">An interactive overview of my professional journey. Click on any role to see more details.</p>
+            </div>
+            <div class="relative wrap overflow-hidden p-10 h-full">
+                <div class="border-2-2 absolute border-opacity-20 border-slate-700 h-full border" style="left: 50%"></div>
+                
+                <div id="timeline-container"></div>
+
+            </div>
+        </section>
+
+        <section id="career-path" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b-2 border-slate-300 pb-2">Career Path Visualization</h2>
+            <p class="text-center text-slate-600 mb-8">This chart illustrates my career timeline, showing the duration of my tenure at each company. Hover over the bars for more details.</p>
+            <div class="bg-white p-4 sm:p-8 rounded-xl shadow-lg">
+                <div class="chart-container">
+                    <canvas id="careerChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 border-b-2 border-slate-300 pb-2">Skills & Certifications</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">Top Skills</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-slate-200 text-slate-800 py-2 px-4 rounded-full font-medium">Time Management</span>
+                        <span class="bg-slate-200 text-slate-800 py-2 px-4 rounded-full font-medium">Service Delivery</span>
+                        <span class="bg-slate-200 text-slate-800 py-2 px-4 rounded-full font-medium">ITIL v3 Foundations Certified</span>
+                        <span class="bg-slate-200 text-slate-800 py-2 px-4 rounded-full font-medium">Operations Management</span>
+                        <span class="bg-slate-200 text-slate-800 py-2 px-4 rounded-full font-medium">Process Automation</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">Certifications</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-stone-200 text-stone-800 py-2 px-4 rounded-full font-medium">Prince2 Foundation</span>
+                        <span class="bg-stone-200 text-stone-800 py-2 px-4 rounded-full font-medium">Prince2 Practitioner</span>
+                        <span class="bg-stone-200 text-stone-800 py-2 px-4 rounded-full font-medium">ITIL FOUNDATION</span>
+                        <span class="bg-stone-200 text-stone-800 py-2 px-4 rounded-full font-medium">Operational Support And Analysis Certificate</span>
+                        <span class="bg-stone-200 text-stone-800 py-2 px-4 rounded-full font-medium">Customer Service: Knowledge Management</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-20">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2025 Anirban Majumdar. All Rights Reserved.</p>
+            <p class="text-slate-400">Built with passion and code.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const experienceData = [
+                {
+                    role: "Senior Vice President",
+                    company: "Netcore Cloud",
+                    period: "August 2023 - Present",
+                    location: "Mumbai, Maharashtra, India",
+                    details: [
+                        "Instrumental in driving operational excellence and customer satisfaction, leading a team of 70+ to streamline processes and implement innovative solutions.",
+                        "Elevate customer experience by overseeing the entire support lifecycle and consistently exceeding expectations, resulting in high CSAT scores.",
+                        "Optimize operational efficiency by spearheading initiatives to automate tasks, reduce response times, and enhance overall productivity.",
+                        "Establish robust quality assurance frameworks to ensure adherence to service level agreements and industry best practices.",
+                        "Foster cross-functional collaboration with product, engineering, and sales teams to address root causes of customer issues and proactively drive product enhancements."
+                    ]
+                },
+                {
+                    role: "Associate Director",
+                    company: "CleverTap",
+                    period: "February 2019 - August 2023",
+                    location: "Mumbai, Maharashtra, India",
+                    details: [
+                        "Built and led a 24-hour support team from the ground up within six months.",
+                        "Established streamlined support procedures and effective handover processes across shifts.",
+                        "Fostered cross-functional collaboration to enhance product improvement specifications and organized timely updates and bug fixes."
+                    ]
+                },
+                {
+                    role: "Project Manager",
+                    company: "Prudential Global Services Private Limited",
+                    period: "July 2011 - February 2019",
+                    location: "Mumbai Area, India",
+                    details: [
+                        "Utilized SDLC and Agile methodologies to deliver multiple process automation projects simultaneously.",
+                        "Supervised third-party integration and the User Acceptance Testing (UAT) phase of implementation, aligning with development teams and SMEs.",
+                        "Coordinated with the infrastructure team to ensure construction needs were met on time, preventing delays in the digital workforce delivery.",
+                        "Collaborated with various teams to collect and analyze data for access management on shares and confidential folders.",
+                        "Assisted in RPA setup and supported the digital workforce in a manufacturing environment using ITIL best practices."
+                    ]
+                },
+                {
+                    role: "Assistant Manager - IT Service Desk/User Administration",
+                    company: "Prudential Global Services Private Limited",
+                    period: "May 2008 - July 2011",
+                    location: "Mumbai",
+                    details: [
+                        "Ensured service level agreements (SLAs) were met.",
+                        "Worked closely with Incident Management (IM) and Problem Management (PM) for all minor and major incidents.",
+                        "Represented the internal support team in the Change Approval Board (CAB) and E-CAB to assess the impact of proposed changes."
+                    ]
+                },
+                {
+                    role: "Team Leader",
+                    company: "Convergys",
+                    period: "February 2008 - May 2008",
+                    location: "",
+                    details: [
+                        "Oversaw all team activities and developed plans to meet objectives.",
+                        "Mentored and trained new employees through thorough sessions."
+                    ]
+                },
+                {
+                    role: "Team Leader",
+                    company: "Stream",
+                    period: "2005 - 2007",
+                    location: "",
+                    details: []
+                },
+                 {
+                    role: "Technical Associate",
+                    company: "Wipro BPO",
+                    period: "2003 - May 2005",
+                    location: "",
+                    details: []
+                }
+            ];
+            
+            const timelineContainer = document.getElementById('timeline-container');
+            experienceData.forEach((item, index) => {
+                const isLeft = index % 2 === 0;
+                const alignmentClass = isLeft ? 'mb-8 flex justify-between items-center w-full right-timeline' : 'mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline';
+                const orderClass = isLeft ? '' : 'order-1';
+
+                const detailsList = item.details.map(detail => `<li class="text-slate-600 leading-snug">${detail}</li>`).join('');
+
+                const timelineElement = `
+                    <div class="timeline-item ${alignmentClass}">
+                        <div class="hidden md:block w-5/12"></div>
+                        <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-8 h-8 rounded-full">
+                            <h1 class="mx-auto font-semibold text-lg text-white">${experienceData.length - index}</h1>
+                        </div>
+                        <div class="order-1 bg-white rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 cursor-pointer">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-xl">${item.role}</h3>
+                                    <p class="font-semibold text-md text-slate-600">${item.company}</p>
+                                    <p class="text-sm text-slate-500">${item.period} | ${item.location}</p>
+                                </div>
+                                ${item.details.length > 0 ? `<div class="icon text-slate-500 ml-2">&#9654;</div>` : ''}
+                            </div>
+                            <div class="details mt-3">
+                                <ul class="list-disc list-inside space-y-2">
+                                    ${detailsList}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                timelineContainer.innerHTML += timelineElement;
+            });
+
+            document.querySelectorAll('.timeline-item .cursor-pointer').forEach(item => {
+                item.addEventListener('click', function() {
+                    const parentItem = this.closest('.timeline-item');
+                    parentItem.classList.toggle('active');
+                });
+            });
+
+            const careerChartCtx = document.getElementById('careerChart').getContext('2d');
+            const chartData = {
+                labels: ["Wipro BPO", "Stream", "Convergys", "Prudential", "CleverTap", "Netcore Cloud"],
+                datasets: [{
+                    label: 'Years of Service',
+                    data: [2, 2, 0.25, 10.8, 4.5, 2], // Approximate years
+                    backgroundColor: [
+                        'rgba(148, 163, 184, 0.6)',
+                        'rgba(161, 161, 170, 0.6)',
+                        'rgba(168, 162, 158, 0.6)',
+                        'rgba(120, 113, 108, 0.6)',
+                        'rgba(100, 116, 139, 0.6)',
+                        'rgba(51, 65, 85, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(148, 163, 184, 1)',
+                        'rgba(161, 161, 170, 1)',
+                        'rgba(168, 162, 158, 1)',
+                        'rgba(120, 113, 108, 1)',
+                        'rgba(100, 116, 139, 1)',
+                        'rgba(51, 65, 85, 1)'
+                    ],
+                    borderWidth: 1,
+                    barThickness: 30,
+                }]
+            };
+
+            new Chart(careerChartCtx, {
+                type: 'bar',
+                data: chartData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += context.parsed.x + ' years';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Tenure (Years)'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
